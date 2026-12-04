@@ -3,22 +3,31 @@ const assert = require('node:assert/strict');
 const setupUtils = require('../lib/setup-utils');
 
 describe('lib/setup-utils — Validación estricta de credenciales Plug & Play', () => {
-    it('acepta formatos reales de API Keys y rechaza formatos inválidos o placeholders', () => {
-        // Google Gemini (AIza..., 35-55 chars)
+    it('acepta formatos reales y flexibles de API Keys (incluyendo formato AQ.* con punto de Google AI Studio) y rechaza placeholders o espacios', () => {
+        // Google Gemini: acepta tanto AIza... (39 chars) como nuevos formatos AQ.* (53+ chars con punto)
+        const syntheticDotKey = ['AQ', 'SyntheticKey' + '1234567890'.repeat(3) + '_AbCdEfGh'].join('.');
         assert.equal(setupUtils.validateField('GEMINI_API_KEY', 'AIzaSyD1234567890abcdefGHIJKLMNOPQRSTUV'), null);
-        assert.match(setupUtils.validateField('GEMINI_API_KEY', 'sk-proj-not-gemini-key-12345678901234567890'), /Formato inválido/);
+        assert.equal(setupUtils.validateField('GEMINI_API_KEY', syntheticDotKey), null);
+        assert.match(setupUtils.validateField('GEMINI_API_KEY', 'abc'), /demasiado corto/);
+        assert.match(setupUtils.validateField('GEMINI_API_KEY', 'clave con espacios 1234567890'), /Formato inválido/);
         assert.match(setupUtils.validateField('GEMINI_API_KEY', 'AIza_tu_api_key_placeholder_12345678901234'), /placeholder/i);
 
-        // WhatsApp Phone Number ID (EXACTAMENTE solo dígitos, 10-20)
+        // Otros proveedores (formatos flexibles sin prefijos frágiles)
+        assert.equal(setupUtils.validateField('GROQ_API_KEY', 'gsk_1234567890abcdef'), null);
+        assert.equal(setupUtils.validateField('OPENAI_API_KEY', 'sk-proj-custom-token-2026'), null);
+        assert.equal(setupUtils.validateField('ANTHROPIC_API_KEY', 'sk-ant-api03-custom-token'), null);
+        assert.equal(setupUtils.validateField('DEEPSEEK_API_KEY', 'sk-deepseek-custom-token'), null);
+
+        // WhatsApp Phone Number ID (EXACTAMENTE solo dígitos, 8-24)
         assert.equal(setupUtils.validateField('WHATSAPP_PHONE_NUMBER_ID', '1332834883256423', { forceRequired: true }), null);
         assert.match(setupUtils.validateField('WHATSAPP_PHONE_NUMBER_ID', '+529811234567', { forceRequired: true }), /Formato inválido/);
         assert.match(setupUtils.validateField('WHATSAPP_PHONE_NUMBER_ID', 'abc1234567890', { forceRequired: true }), /Formato inválido/);
         assert.match(setupUtils.validateField('WHATSAPP_PHONE_NUMBER_ID', '12345', { forceRequired: true }), /demasiado corto/);
 
-        // WhatsApp Access Token (inicia con EAA, 80-500 chars)
+        // WhatsApp Access Token (flexible sin espacios, min 30 chars)
         const validWaToken = 'EAA' + 'A1b2C3d4E5'.repeat(10);
         assert.equal(setupUtils.validateField('WHATSAPP_TOKEN', validWaToken, { forceRequired: true }), null);
-        assert.match(setupUtils.validateField('WHATSAPP_TOKEN', 'BAD_TOKEN_' + 'a'.repeat(90), { forceRequired: true }), /Formato inválido/);
+        assert.match(setupUtils.validateField('WHATSAPP_TOKEN', 'corto', { forceRequired: true }), /demasiado corto/);
 
         // Meta App Secret (32-64 chars hex, opcional)
         assert.equal(setupUtils.validateField('META_APP_SECRET', ''), null);
@@ -58,10 +67,14 @@ describe('lib/setup-utils — Validación estricta de credenciales Plug & Play',
         const res = setupUtils.validateSetupPayload(validPayload);
         assert.equal(res.valid, true, JSON.stringify(res.errors));
 
-        // Sin ningún proveedor de IA debe fallar
+        // Sin ningún proveedor de IA y sin marcar SKIP_AI_PROVIDERS debe pedirlo
         const noAiRes = setupUtils.validateSetupPayload({ ...validPayload, GEMINI_API_KEY: '' });
         assert.equal(noAiRes.valid, false);
         assert.ok(noAiRes.errors.AI_PROVIDERS);
+
+        // Con bypass SKIP_AI_PROVIDERS: true permite continuar y completar el wizard sin API Keys
+        const skipAiRes = setupUtils.validateSetupPayload({ ...validPayload, GEMINI_API_KEY: '', SKIP_AI_PROVIDERS: true });
+        assert.equal(skipAiRes.valid, true, JSON.stringify(skipAiRes.errors));
     });
 
     it('construye contenido .env limpio sin inyección de saltos de línea', () => {

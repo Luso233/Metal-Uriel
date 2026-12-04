@@ -7306,6 +7306,12 @@ app.post('/api/setup/complete', setupAccessGuard, async (req, res) => {
         for (const k of envTrackedKeys) prevEnvSnapshot[k] = process.env[k] || '';
         const effectiveAfter = {
             ...raw,
+            GEMINI_API_KEY: raw.SKIP_AI_PROVIDERS ? '' : raw.GEMINI_API_KEY,
+            ANTHROPIC_API_KEY: raw.SKIP_AI_PROVIDERS ? '' : raw.ANTHROPIC_API_KEY,
+            OPENAI_API_KEY: raw.SKIP_AI_PROVIDERS ? '' : raw.OPENAI_API_KEY,
+            DEEPSEEK_API_KEY: raw.SKIP_AI_PROVIDERS ? '' : raw.DEEPSEEK_API_KEY,
+            GROQ_API_KEY: raw.SKIP_AI_PROVIDERS ? '' : raw.GROQ_API_KEY,
+            OLLAMA_ENABLED: raw.SKIP_AI_PROVIDERS ? false : raw.OLLAMA_ENABLED,
             WHATSAPP_PHONE_NUMBER_ID: raw.SKIP_WHATSAPP ? '' : raw.WHATSAPP_PHONE_NUMBER_ID,
             WHATSAPP_TOKEN: raw.SKIP_WHATSAPP ? '' : raw.WHATSAPP_TOKEN
         };

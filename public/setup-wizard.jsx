@@ -15,17 +15,17 @@
     DB_USER: { label: 'Usuario MariaDB', minLen: 1, maxLen: 64, pattern: '^[a-zA-Z0-9_.-]+$', regex: /^[a-zA-Z0-9_.-]+$/, hint: 'Usuario con permisos para crear BD (ej. root o metal_uriel).' },
     DB_PASSWORD: { label: 'Contraseña MariaDB', minLen: 0, maxLen: 128, hint: 'Contraseña del motor MariaDB (recomendado ≥ 8 caracteres).' },
     DB_NAME: { label: 'Nombre de Base de Datos', minLen: 2, maxLen: 64, pattern: '^[a-zA-Z][a-zA-Z0-9_]*$', regex: /^[a-zA-Z][a-zA-Z0-9_]*$/, hint: 'Letras, números y guion bajo iniciando con letra (default: unid_admisiones).' },
-    GEMINI_API_KEY: { label: 'Google Gemini API Key', minLen: 35, maxLen: 55, pattern: '^AIza[0-9A-Za-z_-]{31,51}$', regex: /^AIza[0-9A-Za-z_-]{31,51}$/, hint: 'Inicia con "AIza", longitud típica de 39 caracteres (solo letras, números, _ y -).' },
-    ANTHROPIC_API_KEY: { label: 'Anthropic Claude API Key', minLen: 40, maxLen: 180, pattern: '^sk-ant-[0-9A-Za-z_-]{33,173}$', regex: /^sk-ant-[0-9A-Za-z_-]{33,173}$/, hint: 'Inicia con "sk-ant-", 40 a 180 caracteres sin espacios.' },
-    OPENAI_API_KEY: { label: 'OpenAI API Key', minLen: 32, maxLen: 220, pattern: '^sk-[0-9A-Za-z_-]{29,217}$', regex: /^sk-[0-9A-Za-z_-]{29,217}$/, hint: 'Inicia con "sk-" o "sk-proj-", 32 a 220 caracteres sin espacios.' },
-    DEEPSEEK_API_KEY: { label: 'DeepSeek API Key', minLen: 24, maxLen: 120, pattern: '^sk-[0-9A-Za-z_-]{21,117}$', regex: /^sk-[0-9A-Za-z_-]{21,117}$/, hint: 'Inicia con "sk-", 24 a 120 caracteres sin espacios.' },
-    GROQ_API_KEY: { label: 'Groq Cloud API Key', minLen: 40, maxLen: 120, pattern: '^gsk_[0-9A-Za-z_-]{36,116}$', regex: /^gsk_[0-9A-Za-z_-]{36,116}$/, hint: 'Inicia con "gsk_", 40 a 120 caracteres sin espacios.' },
+    GEMINI_API_KEY: { label: 'Google Gemini API Key', minLen: 12, maxLen: 512, regex: /^\S{12,512}$/, hint: 'Pega tu API Key de Google AI Studio (acepta formatos AIza..., AQ.... u otros válidos, sin espacios).' },
+    ANTHROPIC_API_KEY: { label: 'Anthropic Claude API Key', minLen: 12, maxLen: 512, regex: /^\S{12,512}$/, hint: 'Pega tu API Key de Anthropic Console (ej. sk-ant-..., sin espacios).' },
+    OPENAI_API_KEY: { label: 'OpenAI API Key', minLen: 12, maxLen: 512, regex: /^\S{12,512}$/, hint: 'Pega tu API Key de OpenAI Platform (ej. sk-... o sk-proj-..., sin espacios).' },
+    DEEPSEEK_API_KEY: { label: 'DeepSeek API Key', minLen: 12, maxLen: 512, regex: /^\S{12,512}$/, hint: 'Pega tu API Key de DeepSeek Platform (ej. sk-..., sin espacios).' },
+    GROQ_API_KEY: { label: 'Groq Cloud API Key', minLen: 12, maxLen: 512, regex: /^\S{12,512}$/, hint: 'Pega tu API Key de Groq Console (ej. gsk_..., sin espacios).' },
     OLLAMA_BASE_URL: { label: 'URL de Ollama Local', minLen: 10, maxLen: 250, pattern: '^https?://[a-zA-Z0-9._-]+(:\\d{1,5})?(/\\S*)?$', regex: /^https?:\/\/[a-zA-Z0-9._-]+(:\d{1,5})?(\/\S*)?$/, hint: 'Ejemplo: http://127.0.0.1:11434' },
     OLLAMA_MODEL: { label: 'Modelo Ollama', minLen: 2, maxLen: 80, pattern: '^[a-zA-Z0-9._:/-]+$', regex: /^[a-zA-Z0-9._:/-]+$/, hint: 'Para 8 GB RAM usa modelos <= 3B: qwen2.5:3b, llama3.2:3b o phi3:mini.' },
     OLLAMA_API_KEY: { label: 'Token Ollama (Opcional)', minLen: 8, maxLen: 200, pattern: '^\\S{8,200}$', regex: /^\S{8,200}$/, hint: 'Opcional: solo si pusiste autenticación Bearer delante de Ollama.' },
     OLLAMA_TIMEOUT_MS: { label: 'Timeout Ollama (ms)', minLen: 4, maxLen: 5, pattern: '^\\d{4,5}$', regex: /^\d{4,5}$/, hint: 'Entre 5000 y 60000 ms (recomendado: 15000 ms para no trabar WhatsApp).' },
-    WHATSAPP_PHONE_NUMBER_ID: { label: 'WhatsApp Phone Number ID', minLen: 10, maxLen: 20, pattern: '^\\d{10,20}$', regex: /^\d{10,20}$/, hint: 'SOLO NÚMEROS (10 a 20 dígitos, ej. 1332834883256423). Cópialo de Meta Developers.' },
-    WHATSAPP_TOKEN: { label: 'Meta WhatsApp Access Token', minLen: 80, maxLen: 500, pattern: '^EAA[0-9A-Za-z_-]{77,497}$', regex: /^EAA[0-9A-Za-z_-]{77,497}$/, hint: 'Inicia con "EAA", solo letras y números (80 a 500 caracteres sin espacios).' },
+    WHATSAPP_PHONE_NUMBER_ID: { label: 'WhatsApp Phone Number ID', minLen: 8, maxLen: 24, pattern: '^\\d{8,24}$', regex: /^\d{8,24}$/, hint: 'SOLO NÚMEROS (8 a 24 dígitos, ej. 1332834883256423). Cópialo de Meta Developers.' },
+    WHATSAPP_TOKEN: { label: 'Meta WhatsApp Access Token', minLen: 30, maxLen: 1000, regex: /^\S{30,1000}$/, hint: 'Token permanente de Meta (usualmente inicia con "EAA", sin espacios).' },
     META_VERIFY_TOKEN: { label: 'Meta Webhook Verify Token', minLen: 8, maxLen: 128, pattern: '^[0-9A-Za-z_-]{8,128}$', regex: /^[0-9A-Za-z_-]{8,128}$/, hint: '8 a 128 caracteres (letras, números, _ o -). Debe coincidir con el Webhook en Meta.' },
     META_APP_SECRET: { label: 'Meta App Secret (Firma HMAC Webhook)', minLen: 32, maxLen: 64, pattern: '^[a-fA-F0-9]{32,64}$', regex: /^[a-fA-F0-9]{32,64}$/, hint: 'Opcional (recomendado en producción): 32 caracteres hexadecimales (Meta Developers → Configuración → Básica). Activa validación criptográfica X-Hub-Signature-256.' },
     JWT_SECRET: { label: 'JWT Secret', minLen: 32, maxLen: 128, pattern: '^\\S{32,128}$', regex: /^\S{32,128}$/, hint: 'Mínimo 32 caracteres aleatorios sin espacios.' },
@@ -221,6 +221,7 @@
       DB_PASSWORD: '',
       DB_NAME: 'unid_admisiones',
       DEFAULT_AI_MODEL: 'auto-fallback',
+      SKIP_AI_PROVIDERS: false,
       GEMINI_API_KEY: '',
       ANTHROPIC_API_KEY: '',
       OPENAI_API_KEY: '',
@@ -387,14 +388,18 @@
       if (targetStep === 1) {
         checkKeys(['PORT', 'DB_HOST', 'DB_PORT', 'DB_USER', 'DB_PASSWORD', 'DB_NAME']);
       } else if (targetStep === 2) {
-        checkKeys(['GEMINI_API_KEY', 'ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'DEEPSEEK_API_KEY', 'GROQ_API_KEY']);
-        if (form.OLLAMA_ENABLED) {
-          checkKeys(['OLLAMA_BASE_URL', 'OLLAMA_MODEL', 'OLLAMA_API_KEY', 'OLLAMA_TIMEOUT_MS']);
-        }
-        const hasAnyCloud = ['GEMINI_API_KEY', 'ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'DEEPSEEK_API_KEY', 'GROQ_API_KEY']
-          .some(k => form[k] && String(form[k]).trim() && !stepErrors[k]);
-        if (!hasAnyCloud && !form.OLLAMA_ENABLED) {
-          stepErrors.AI_PROVIDERS = 'Error: Configura al menos un motor de IA válido (recomendado: Google Gemini) o habilita Ollama Local.';
+        if (!form.SKIP_AI_PROVIDERS) {
+          checkKeys(['GEMINI_API_KEY', 'ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'DEEPSEEK_API_KEY', 'GROQ_API_KEY']);
+          if (form.OLLAMA_ENABLED) {
+            checkKeys(['OLLAMA_BASE_URL', 'OLLAMA_MODEL', 'OLLAMA_API_KEY', 'OLLAMA_TIMEOUT_MS']);
+          }
+          const hasAnyCloud = ['GEMINI_API_KEY', 'ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'DEEPSEEK_API_KEY', 'GROQ_API_KEY']
+            .some(k => form[k] && String(form[k]).trim() && !stepErrors[k]);
+          const hasTestedProvider = ['google', 'groq', 'openai', 'anthropic', 'deepseek', 'ollama']
+            .some(p => testResults[p]?.ok);
+          if (!hasAnyCloud && !form.OLLAMA_ENABLED && !hasTestedProvider) {
+            stepErrors.AI_PROVIDERS = 'Configura al menos un motor de IA válido, habilita Ollama Local o marca "Aún no tengo mis API Keys (saltar este paso)".';
+          }
         }
       } else if (targetStep === 3) {
         checkKeys(['META_VERIFY_TOKEN', 'META_APP_SECRET']);
@@ -691,6 +696,58 @@
               <fieldset className="space-y-2 border-0 p-0 m-0">
                 <legend className="visually-hidden">Proveedores de Inteligencia Artificial y Ollama Local</legend>
 
+                {/* Bypass rápido: saltar API Keys de IA si aún no se tienen */}
+                <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 mb-4">
+                  <div className="flex items-start gap-3 flex-1 min-w-[220px]">
+                    <input
+                      id="SKIP_AI_PROVIDERS"
+                      name="SKIP_AI_PROVIDERS"
+                      type="checkbox"
+                      checked={Boolean(form.SKIP_AI_PROVIDERS)}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        handleFieldChange('SKIP_AI_PROVIDERS', checked);
+                        if (checked) {
+                          setErrors(prev => {
+                            const c = { ...prev };
+                            delete c.AI_PROVIDERS;
+                            delete c.GEMINI_API_KEY;
+                            delete c.GROQ_API_KEY;
+                            delete c.OPENAI_API_KEY;
+                            delete c.ANTHROPIC_API_KEY;
+                            delete c.DEEPSEEK_API_KEY;
+                            return c;
+                          });
+                        }
+                      }}
+                      className="mt-1 w-5 h-5 accent-[#FFC72C] rounded cursor-pointer"
+                    />
+                    <label htmlFor="SKIP_AI_PROVIDERS" className="text-xs sm:text-sm text-slate-200 cursor-pointer">
+                      <strong>Aún no tengo mis API Keys (configurar IA después)</strong> — entra al panel ahora y agrega tus claves cuando las necesites desde <span className="font-mono text-amber-300">⚙️ Menú → Setup / .env</span>.
+                    </label>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleFieldChange('SKIP_AI_PROVIDERS', true);
+                      setErrors(prev => {
+                        const c = { ...prev };
+                        delete c.AI_PROVIDERS;
+                        delete c.GEMINI_API_KEY;
+                        delete c.GROQ_API_KEY;
+                        delete c.OPENAI_API_KEY;
+                        delete c.ANTHROPIC_API_KEY;
+                        delete c.DEEPSEEK_API_KEY;
+                        return c;
+                      });
+                      setStep(3);
+                    }}
+                    className="wizard-btn shrink-0 min-h-[42px] px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-amber-200 text-xs font-bold transition"
+                  >
+                    ⏭️ Saltar este paso →
+                  </button>
+                </div>
+
                 {errors.AI_PROVIDERS && (
                   <div className="p-3 rounded-xl bg-red-950/60 border border-red-500/50 text-xs font-bold text-red-300 flex items-center gap-2 mb-3">
                     <span role="img" aria-label="Error">❌</span>
@@ -698,11 +755,13 @@
                   </div>
                 )}
 
+                {!form.SKIP_AI_PROVIDERS && (
+                  <>
                 <WizardField
                   id="GEMINI_API_KEY" name="GEMINI_API_KEY" label="1. Google Gemini API Key (Principal — Ultra Rápido ~1.4s)" isSecret
                   hint={CLIENT_RULES.GEMINI_API_KEY.hint} value={form.GEMINI_API_KEY}
-                  pattern={CLIENT_RULES.GEMINI_API_KEY.pattern} minLength={35} maxLength={55}
-                  placeholder="AIzaSy..."
+                  minLength={12} maxLength={512}
+                  placeholder="AIzaSy... o AQ...."
                   keepExistingHint={existingFlags.hasGeminiKey ? `(${existingFlags.maskedGeminiKey})` : ''}
                   portalUrl="https://aistudio.google.com/api-keys"
                   portalLabel="Obtener API Key en Google AI Studio"
@@ -727,7 +786,7 @@
                   <WizardField
                     id="GROQ_API_KEY" name="GROQ_API_KEY" label="2. Groq Cloud API Key (Respaldo #1 — Tier gratuito ultra rápido)" isSecret
                     hint={CLIENT_RULES.GROQ_API_KEY.hint} value={form.GROQ_API_KEY}
-                    pattern={CLIENT_RULES.GROQ_API_KEY.pattern} placeholder="gsk_..."
+                    minLength={12} maxLength={512} placeholder="gsk_..."
                     keepExistingHint={existingFlags.hasGroqKey ? '(Configurada)' : ''}
                     portalUrl="https://console.groq.com/keys"
                     portalLabel="Obtener API Key gratis en Groq Console"
@@ -749,7 +808,7 @@
                   <WizardField
                     id="OPENAI_API_KEY" name="OPENAI_API_KEY" label="3. OpenAI API Key (Respaldo GPT-4o-mini / GPT-4o)" isSecret
                     hint={CLIENT_RULES.OPENAI_API_KEY.hint} value={form.OPENAI_API_KEY}
-                    pattern={CLIENT_RULES.OPENAI_API_KEY.pattern} placeholder="sk-proj-..."
+                    minLength={12} maxLength={512} placeholder="sk-proj-..."
                     keepExistingHint={existingFlags.hasOpenAiKey ? '(Configurada)' : ''}
                     portalUrl="https://platform.openai.com/api-keys"
                     portalLabel="Obtener API Key en OpenAI Platform"
@@ -770,7 +829,7 @@
                   <WizardField
                     id="ANTHROPIC_API_KEY" name="ANTHROPIC_API_KEY" label="4. Anthropic Claude API Key (Opcional — Claude 3.5 Haiku / Sonnet)" isSecret
                     hint={CLIENT_RULES.ANTHROPIC_API_KEY.hint} value={form.ANTHROPIC_API_KEY}
-                    pattern={CLIENT_RULES.ANTHROPIC_API_KEY.pattern} placeholder="sk-ant-api03-..."
+                    minLength={12} maxLength={512} placeholder="sk-ant-api03-..."
                     keepExistingHint={existingFlags.hasAnthropicKey ? '(Configurada)' : ''}
                     portalUrl="https://console.anthropic.com/settings/keys"
                     portalLabel="Obtener API Key en Anthropic Console"
@@ -791,7 +850,7 @@
                   <WizardField
                     id="DEEPSEEK_API_KEY" name="DEEPSEEK_API_KEY" label="5. DeepSeek API Key (Opcional — Ultra Low Cost)" isSecret
                     hint={CLIENT_RULES.DEEPSEEK_API_KEY.hint} value={form.DEEPSEEK_API_KEY}
-                    pattern={CLIENT_RULES.DEEPSEEK_API_KEY.pattern} placeholder="sk-..."
+                    minLength={12} maxLength={512} placeholder="sk-..."
                     keepExistingHint={existingFlags.hasDeepSeekKey ? '(Configurada)' : ''}
                     portalUrl="https://platform.deepseek.com/api_keys"
                     portalLabel="Obtener API Key en DeepSeek Platform"
@@ -895,6 +954,8 @@
                     </div>
                   )}
                 </div>
+                  </>
+                )}
               </fieldset>
             )}
 
@@ -933,7 +994,7 @@
                     <WizardField
                       id="WHATSAPP_PHONE_NUMBER_ID" name="WHATSAPP_PHONE_NUMBER_ID" label="WhatsApp Phone Number ID" required
                       inputMode="numeric" pattern={CLIENT_RULES.WHATSAPP_PHONE_NUMBER_ID.pattern}
-                      minLength={10} maxLength={20} placeholder="1332834883256423"
+                      minLength={8} maxLength={24} placeholder="1332834883256423"
                       hint={CLIENT_RULES.WHATSAPP_PHONE_NUMBER_ID.hint} value={form.WHATSAPP_PHONE_NUMBER_ID}
                       portalUrl="https://developers.facebook.com/apps/"
                       portalLabel="Ver Phone Number ID en Meta for Developers → WhatsApp → Configuración de la API"
@@ -941,7 +1002,7 @@
                     />
                     <WizardField
                       id="WHATSAPP_TOKEN" name="WHATSAPP_TOKEN" label="Meta WhatsApp Permanent Access Token" required isSecret
-                      pattern={CLIENT_RULES.WHATSAPP_TOKEN.pattern} minLength={80} maxLength={500} placeholder="EAAG..."
+                      minLength={30} maxLength={1000} placeholder="EAAG..."
                       hint={CLIENT_RULES.WHATSAPP_TOKEN.hint} value={form.WHATSAPP_TOKEN}
                       keepExistingHint={existingFlags.hasWhatsAppToken ? `(${existingFlags.maskedWhatsAppToken})` : ''}
                       portalUrl="https://business.facebook.com/settings/system-users"
@@ -1180,14 +1241,14 @@
                   <div className="font-black text-emerald-300">✅ Resumen listo para desplegar en caliente:</div>
                   <div>• Base de datos: <span className="font-mono">{form.DB_USER}@{form.DB_HOST}:{form.DB_PORT}/{form.DB_NAME}</span> (auto-creación de 8 tablas)</div>
                   <div>• Motores IA activos: <span className="font-mono">
-                    {[
+                    {form.SKIP_AI_PROVIDERS ? 'Pendiente (se configurarán después en Setup / .env)' : ([
                       form.GEMINI_API_KEY ? 'Gemini 3.5 Flash Lite / 4 Hydrogen' : null,
                       form.GROQ_API_KEY ? 'Groq' : null,
                       form.OPENAI_API_KEY ? 'OpenAI' : null,
                       form.ANTHROPIC_API_KEY ? 'Claude' : null,
                       form.DEEPSEEK_API_KEY ? 'DeepSeek' : null,
                       form.OLLAMA_ENABLED ? `Ollama (${form.OLLAMA_MODEL})` : null
-                    ].filter(Boolean).join(' → ') || 'Ninguno'}
+                    ].filter(Boolean).join(' → ') || 'Pendiente (configurar después)')}
                   </span></div>
                   <div>• WhatsApp Cloud API: <span className="font-mono">{form.SKIP_WHATSAPP ? 'Modo Simulador LAN (pendiente)' : `Phone ID ${form.WHATSAPP_PHONE_NUMBER_ID}`}</span></div>
                   <div>• Alertas Life Support: <span className="font-mono">{form.ALERT_ADMIN_EMAIL || form.ADMISSIONS_NOTIFICATION_EMAIL || 'Sin correo configurado'}</span></div>
